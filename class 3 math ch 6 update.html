@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of Hundreds - I | Complete Chapter Presentation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .slide-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95vw;
+            height: 90vh;
+            max-width: 1400px;
+            max-height: 800px;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 10px 20px rgba(0,0,0,0.2);
+            padding: 30px;
+            overflow-y: auto;
+            display: none;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Cover slide styling */
+        .cover-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .cover-slide.active { display: flex; }
+
+        .cover-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: sparkle 4s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .cover-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .chapter-badge {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 15px 25px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        /* Typography */
+        .slide h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide h2 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            font-size: 1.5rem;
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        /* Interactive elements */
+        .interactive-card {
+            background: linear-gradient(145deg, #f8f9ff, #e8e9f3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 8px 8px 16px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 12px 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .thinking-prompt {
+            background: linear-gradient(145deg, #fff3cd, #ffeaa7);
+            border-left: 5px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .thinking-prompt::before {
+            content: "🤔 Think: ";
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        .discovery-box {
+            background: linear-gradient(145deg, #d4edda, #c3e6cb);
+            border: 2px solid #28a745;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .discovery-box h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .practice-area {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .slide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .counting-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .visual-item {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(145deg, #667eea, #5a5fcf);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin: 2px;
+            font-size: 0.8rem;
+        }
+
+        /* FIXED: Better triangle display for Slide 3 */
+        .triangular-torans-grid {
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        .triangle-row {
+            display: flex;
+            justify-content: center;
+            margin: 8px 0;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .triangle-item {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #ff6b9d;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .triangle-item:hover {
+            transform: scale(1.3);
+        }
+
+        .row-label {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .counting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20px, 1fr));
+            gap: 5px;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 10px;
+        }
+
+        .count-item {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .count-item:hover {
+            transform: scale(1.2);
+        }
+
+        .ppt-button {
+            background: linear-gradient(145deg, #667eea, #5a5fcf);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 10px 5px;
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .ppt-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .hint-button {
+            background: linear-gradient(145deg, #ffc107, #ffb300);
+            color: #212529;
+        }
+
+        .check-button {
+            background: linear-gradient(145deg, #28a745, #20c997);
+        }
+
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            background: linear-gradient(145deg, #e8f5e8, #d4edda);
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .answer.show {
+            max-height: 500px;
+            padding: 20px;
+            border: 2px solid #28a745;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fff3cd, #ffeaa7);
+            padding: 2px 8px;
+            border-radius: 5px;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .equation {
+            font-size: 1.4rem;
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-by-step {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        /* Navigation */
+        .ppt-navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .ppt-nav-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.15);
+            cursor: pointer;
+            color: #4a5568;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ppt-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .ppt-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .ppt-slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.15);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 1rem;
+            z-index: 1000;
+        }
+
+        .ppt-progress {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            z-index: 1000;
+        }
+
+        .ppt-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.6s ease;
+        }
+
+        /* FIXED: Better workspace and input styling */
+        .workspace {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            min-height: 100px;
+        }
+
+        /* FIXED: Improved input field styling for better number visibility */
+        .workspace input, .math-input {
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0 8px;
+            min-width: 80px;
+            width: auto;
+            text-align: center;
+            background: #f8f9ff;
+        }
+
+        .workspace input:focus, .math-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            background: white;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .large-input {
+            min-width: 120px !important;
+            font-size: 1.5rem !important;
+        }
+
+        .number-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .number-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: #667eea;
+            z-index: 1;
+        }
+
+        .number-point {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hto-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .hto-header {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .hto-cell {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comparison-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .comparison-number {
+            background: white;
+            border: 3px solid #667eea;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .comparison-sign {
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .slide { padding: 25px; }
+            .slide h1 { font-size: 2rem; }
+            .slide h2 { font-size: 1.8rem; }
+            .cover-title { font-size: 3rem; }
+            .slide-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 20px; }
+            .slide h1 { font-size: 1.8rem; }
+            .slide h2 { font-size: 1.5rem; }
+            .cover-title { font-size: 2.5rem; }
+            .ppt-navigation { bottom: 20px; right: 20px; }
+            .ppt-slide-counter { bottom: 20px; left: 20px; }
+            .workspace input, .math-input { min-width: 70px; font-size: 1.1rem; }
+            .triangle-item { width: 14px; height: 14px; font-size: 10px; }
+            .triangle-row { gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-wrapper">
+        <div class="slide-container">
+            <!-- Slide 1: Cover -->
+            <div class="slide cover-slide active">
+                <div class="chapter-badge">6</div>
+                <div class="cover-title">House of Hundreds - I</div>
+                <div style="font-size: 1.8rem; margin-bottom: 20px; z-index: 2;">Exploring Numbers Beyond 200</div>
+                <div style="font-size: 1.3rem; margin-bottom: 30px; z-index: 2;">Class 3 Mathematics | Complete Chapter | 26 Interactive Slides</div>
+                <div style="display: flex; gap: 30px; font-size: 2.5rem; z-index: 2;">
+                    <span>🎪</span><span>🎠</span><span>🎯</span><span>🎭</span><span>🎊</span>
+                </div>
+            </div>
+
+            <!-- Slide 2: Story Introduction -->
+            <div class="slide">
+                <h1>Welcome to the Mela!</h1>
+                <div class="interactive-card">
+                    <h3>Meet Our Characters</h3>
+                    <p><span class="highlight">Ajji, Teji and Jojo</span> have come to the mela (fair)!</p>
+                    <p>They're excited to explore and count many interesting things.</p>
+                    <p>Let's join them on their mathematical adventure as they discover numbers beyond 200!</p>
+                </div>
+                <div class="thinking-prompt">
+                    Have you ever been to a fair or mela? What did you see there? How many different things could you count?
+                </div>
+                <div class="discovery-box">
+                    <h4>Learning Journey Ahead</h4>
+                    <p>Today we'll learn to count beyond 200, understand place values, compare numbers, and discover amazing patterns!</p>
+                </div>
+            </div>
+
+            <!-- Slide 3: FIXED - Triangular Torans Counting -->
+            <div class="slide">
+                <h1>Counting Triangular Torans</h1>
+                <div class="thinking-prompt">
+                    Look at all these triangular decorations at the mela! Can you guess how many there are?
+                </div>
+                <div class="practice-area">
+                    <h3>Let's Count the Triangular Torans</h3>
+                    <div class="triangular-torans-grid">
+                        <!-- Row 1: 50 triangles -->
+                        <div class="triangle-row">
+                            <div class="row-label">Row 1</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                        </div>
+                        <!-- Row 2: 50 triangles -->
+                        <div class="triangle-row">
+                            <div class="row-label">Row 2</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                        </div>
+                        <!-- Row 3: 50 triangles -->
+                        <div class="triangle-row">
+                            <div class="row-label">Row 3</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                        </div>
+                        <!-- Row 4: 50 triangles -->
+                        <div class="triangle-row">
+                            <div class="row-label">Row 4</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                        </div>
+                        <!-- Row 5: 50 triangles -->
+                        <div class="triangle-row">
+                            <div class="row-label">Row 5</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                            <div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div><div class="triangle-item">▲</div>
+                        </div>
+                    </div>
+                    <div class="workspace">
+                        <p><strong>Counting Strategy:</strong></p>
+                        <p>Count by 50s: Each row has 50 triangles</p>
+                        <p>We have <input type="number" id="lines" class="math-input"> rows</p>
+                        <p>Total triangles: <input type="number" id="totalTriangles" class="math-input"> × 50 = <input type="number" id="finalTriangles" class="math-input"></p>
+                        <button class="ppt-button check-button" onclick="checkTriangles()">Check My Count</button>
+                        <div class="answer" id="trianglesResult"></div>
+                    </div>
+                </div>
+                <div class="discovery-box">
+                    <h4>Smart Counting Tip!</h4>
+                    <p>When counting many objects, group them by 10s, 50s, or 100s to make it easier and more accurate!</p>
+                </div>
+            </div>
+
+            <!-- Slide 4: Bangles Counting (280) -->
+            <div class="slide">
+                <h1>Teji's Bangle Counting</h1>
+                <div class="interactive-card">
+                    <h3>How Many Bangles?</h3>
+                    <p>"Look at all these beautiful bangles!" says Teji.</p>
+                    <p>"Let me count them smartly by grouping."</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Teji's Counting Method</h3>
+                    <div class="workspace">
+                        <div class="step-by-step">
+                            <div class="step">
+                                <p>Teji counts: "10, 20, 30, ... 100, 110, 120, ... 200, 210, ..."</p>
+                            </div>
+                            <div class="step">
+                                <p>She continues: "270, 271, 272, ... 279, 280"</p>
+                            </div>
+                            <div class="step">
+                                <p>Total bangles: <span class="highlight">200 and 80 more = 280</span></p>
+                            </div>
+                        </div>
+                        <p>Can you write this as an addition: <input type="number" id="hundreds" class="math-input"> + <input type="number" id="remainder" class="math-input"> = <input type="number" id="total280" class="math-input"></p>
+                        <button class="ppt-button check-button" onclick="checkBangles()">Check My Answer</button>
+                        <div class="answer" id="banglesResult"></div>
+                    </div>
+                </div>
+                <div class="thinking-prompt">
+                    Why do you think Teji counts by hundreds first, then tens, then ones? What makes this method easier?
+                </div>
+            </div>
+
+            <!-- Slide 5: Toffees and Reaching 300 -->
+            <div class="slide">
+                <h1>Counting to 300 with Toffees</h1>
+                <div class="interactive-card">
+                    <h3>The Sweet Shop Challenge</h3>
+                    <p>Jojo sees boxes full of toffees!</p>
+                    <p>The shopkeeper says: "I have 298 toffees. Jojo has 2 more in his hand."</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Let's Count Together</h3>
+                    <div class="workspace">
+                        <div class="step">
+                            <p>Toffees in boxes: <span class="highlight">298</span></p>
+                        </div>
+                        <div class="step">
+                            <p>Jojo's toffees: <span class="highlight">2</span></p>
+                        </div>
+                        <div class="step">
+                            <p>298 + 1 = <input type="number" id="step1" class="math-input"></p>
+                        </div>
+                        <div class="step">
+                            <p><input type="number" id="step2a" class="math-input"> + 1 = <input type="number" id="step2b" class="math-input"></p>
+                        </div>
+                        <p><strong>Total toffees: <input type="number" id="totalToffees" class="math-input"></strong></p>
+                        <button class="ppt-button check-button" onclick="checkToffees()">Check My Counting</button>
+                        <div class="answer" id="toffeesResult"></div>
+                    </div>
+                </div>
+                <div class="discovery-box">
+                    <h4>Number Pattern Discovery!</h4>
+                    <p>298 → 299 → 300. When we reach 300, we've entered the "three hundreds"!</p>
+                </div>
+            </div>
+
+            <!-- Slide 6: Comparison Challenge -->
+            <div class="slide">
+                <h1>Which is More?</h1>
+                <div class="thinking-prompt">
+                    Let's compare the things we counted at the mela!
+                </div>
+                <div class="practice-area">
+                    <h3>Comparison Challenge</h3>
+                    <div class="slide-grid">
+                        <div class="comparison-visual">
+                            <div class="comparison-number">250</div>
+                            <div class="comparison-sign">vs</div>
+                            <div class="comparison-number">280</div>
+                        </div>
+                        <div class="comparison-visual">
+                            <div class="comparison-number">280</div>
+                            <div class="comparison-sign">vs</div>
+                            <div class="comparison-number">300</div>
+                        </div>
+                    </div>
+                    <div class="workspace">
+                        <p>Triangles: 250, Bangles: 280, Toffees: 300</p>
+                        <p>How many more triangles to make 300? <input type="number" id="moreTriangles" class="math-input"></p>
+                        <p>How many bangles less than 300? <input type="number" id="lessBangles" class="math-input"></p>
+                        <p>Which is more: bangles or triangles? <input type="text" id="moreBanglesTriangles" class="math-input" style="width: 120px;"></p>
+                        <button class="ppt-button check-button" onclick="checkComparisons()">Check My Answers</button>
+                        <div class="answer" id="comparisonsResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Number Sequences -->
+            <div class="slide">
+                <h1>Jojo's Number Path</h1>
+                <div class="interactive-card">
+                    <h3>Jumping on Numbered Tiles</h3>
+                    <p>Jojo is jumping on a tiled path inside the mela. Some numbers are missing!</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Fill in the Missing Numbers</h3>
+                    <div class="workspace">
+                        <div style="display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 20px 0;">
+                            <div class="number-point">211</div>
+                            <div class="number-point">212</div>
+                            <input type="number" id="seq1" class="math-input" style="width: 60px;">
+                            <input type="number" id="seq2" class="math-input" style="width: 60px;">
+                            <input type="number" id="seq3" class="math-input" style="width: 60px;">
+                            <div class="number-point">216</div>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 20px 0;">
+                            <input type="number" id="seq4" class="math-input" style="width: 60px;">
+                            <div class="number-point">294</div>
+                            <div class="number-point">295</div>
+                            <input type="number" id="seq5" class="math-input" style="width: 60px;">
+                            <input type="number" id="seq6" class="math-input" style="width: 60px;">
+                            <input type="number" id="seq7" class="math-input" style="width: 60px;">
+                        </div>
+                        <button class="ppt-button check-button" onclick="checkSequences()">Check My Numbers</button>
+                        <div class="answer" id="sequencesResult"></div>
+                    </div>
+                </div>
+                <div class="discovery-box">
+                    <h4>Pattern Recognition</h4>
+                    <p>Numbers follow patterns! Each number is exactly 1 more than the previous number.</p>
+                </div>
+            </div>
+
+            <!-- Slide 8: Place Value with Matchsticks -->
+            <div class="slide">
+                <h1>Understanding Numbers with Matchsticks</h1>
+                <div class="interactive-card">
+                    <h3>Teji and Jojo's Discovery</h3>
+                    <p>They learned to write numbers using matchstick bundles:</p>
+                    <p>Hundreds (H), Tens (T), and Ones (O)</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Place Value Practice</h3>
+                    <div class="hto-table">
+                        <div class="hto-header">H (Hundreds)</div>
+                        <div class="hto-header">T (Tens)</div>
+                        <div class="hto-header">O (Ones)</div>
+                        <div class="hto-cell">2</div>
+                        <div class="hto-cell">3</div>
+                        <div class="hto-cell">5</div>
+                    </div>
+                    <div class="workspace">
+                        <p>235 = <input type="number" id="h235" class="math-input"> hundreds + <input type="number" id="t235" class="math-input"> tens + <input type="number" id="o235" class="math-input"> ones</p>
+                        <p>235 = <input type="number" id="place1" class="math-input"> + <input type="number" id="place2" class="math-input"> + <input type="number" id="place3" class="math-input"></p>
+                        <p>Another way: 235 = 250 - <input type="number" id="subtract235" class="math-input"></p>
+                        <button class="ppt-button check-button" onclick="checkPlaceValue()">Check Understanding</button>
+                        <div class="answer" id="placeValueResult"></div>
+                    </div>
+                </div>
+                <div class="thinking-prompt">
+                    Can you think of different ways to make the same number? Like 235 could be 200 + 35 or 250 - 15?
+                </div>
+            </div>
+
+            <!-- Slide 9: Number Line Adventures -->
+            <div class="slide">
+                <h1>Numbers on a Line</h1>
+                <div class="interactive-card">
+                    <h3>Placing Numbers Correctly</h3>
+                    <p>Let's put our mela numbers on a number line to see where they belong!</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Number Line Challenge</h3>
+                    <div class="number-line">
+                        <div class="number-point">0</div>
+                        <div class="number-point">100</div>
+                        <div class="number-point">200</div>
+                        <div class="number-point" style="background: #ffd700;">?</div>
+                        <div class="number-point">300</div>
+                        <div class="number-point">400</div>
+                    </div>
+                    <div class="workspace">
+                        <p>Where does 235 belong on the number line?</p>
+                        <p>235 lies between <input type="number" id="before235" class="math-input"> and <input type="number" id="after235" class="math-input"></p>
+                        <p>Place these numbers: 216, 280, 299</p>
+                        <p>216 is between <input type="number" id="before216" class="math-input"> and <input type="number" id="after216" class="math-input"></p>
+                        <p>280 is between <input type="number" id="before280" class="math-input"> and <input type="number" id="after280" class="math-input"></p>
+                        <button class="ppt-button check-button" onclick="checkNumberLine()">Check Placement</button>
+                        <div class="answer" id="numberLineResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Number Slider Game -->
+            <div class="slide">
+                <h1>Magic Number Slider</h1>
+                <div class="interactive-card">
+                    <h3>Increase and Decrease Numbers</h3>
+                    <p>Let's practice changing numbers by ones, tens, and twenties!</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Number Slider Challenge</h3>
+                    <div class="workspace">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <p>285 - increase by 1</p>
+                                <p>Answer: <input type="number" id="inc1" class="math-input"></p>
+                            </div>
+                            <div>
+                                <p>147 - increase by 10</p>
+                                <p>Answer: <input type="number" id="inc10" class="math-input"></p>
+                            </div>
+                            <div>
+                                <p>367 - decrease by 2</p>
+                                <p>Answer: <input type="number" id="dec2" class="math-input"></p>
+                            </div>
+                            <div>
+                                <p>289 - decrease by 10</p>
+                                <p>Answer: <input type="number" id="dec10" class="math-input"></p>
+                            </div>
+                            <div>
+                                <p>290 - increase by 20</p>
+                                <p>Answer: <input type="number" id="inc20" class="math-input"></p>
+                            </div>
+                        </div>
+                        <button class="ppt-button check-button" onclick="checkSlider()">Check All Answers</button>
+                        <div class="answer" id="sliderResult"></div>
+                    </div>
+                </div>
+                <div class="discovery-box">
+                    <h4>Number Patterns</h4>
+                    <p>Adding 1 changes the ones place, adding 10 changes the tens place, adding 100 changes the hundreds place!</p>
+                </div>
+            </div>
+
+            <!-- Slide 11: Flag Guessing Game -->
+            <div class="slide">
+                <h1>Flag Guessing Game</h1>
+                <div class="interactive-card">
+                    <h3>Teji's Secret Number</h3>
+                    <p>Teji thought of a number between 200 and 210. Jojo has to guess it!</p>
+                    <p>The flag points right if the guess is too small, left if too big.</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Let's Play!</h3>
+                    <div class="number-line">
+                        <div class="number-point">200</div>
+                        <div class="number-point">202</div>
+                        <div class="number-point">204</div>
+                        <div class="number-point">206</div>
+                        <div class="number-point">208</div>
+                        <div class="number-point">210</div>
+                    </div>
+                    <div class="workspace">
+                        <p>Jojo guesses 205. Flag points RIGHT. What does this mean?</p>
+                        <p>The secret number is <select id="flag1" class="math-input">
+                            <option value="">Choose...</option>
+                            <option value="smaller">smaller than 205</option>
+                            <option value="larger">larger than 205</option>
+                        </select></p>
+                        <p>Next guess: 208. Flag points LEFT. The number is smaller than 208.</p>
+                        <p>Final guess: 207. No flag! The secret number is <input type="number" id="secret" class="math-input"></p>
+                        <button class="ppt-button check-button" onclick="checkFlag()">Check My Logic</button>
+                        <div class="answer" id="flagResult"></div>
+                    </div>
+                </div>
+                <div class="thinking-prompt">
+                    Try this game with a friend! Think of a number and let them guess using the flag system.
+                </div>
+            </div>
+
+            <!-- Slide 12: Magical Count Activity -->
+            <div class="slide">
+                <h1>Magical Count</h1>
+                <div class="interactive-card">
+                    <h3>The Amazing Pattern</h3>
+                    <p>Write any number name, count its letters, write that number name, and keep going!</p>
+                    <p>What happens at the end?</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Try the Magic!</h3>
+                    <div class="workspace">
+                        <div class="step-by-step">
+                            <div class="step">
+                                <p>Start: "Two hundred and thirty five" = <input type="number" id="magic1" class="math-input"> letters</p>
+                            </div>
+                            <div class="step">
+                                <p>"Twenty-three" = <input type="number" id="magic2" class="math-input"> letters</p>
+                            </div>
+                            <div class="step">
+                                <p>"Eleven" = <input type="number" id="magic3" class="math-input"> letters</p>
+                            </div>
+                            <div class="step">
+                                <p>"Six" = <input type="number" id="magic4" class="math-input"> letters</p>
+                            </div>
+                            <div class="step">
+                                <p>"Three" = <input type="number" id="magic5" class="math-input"> letters</p>
+                            </div>
+                            <div class="step">
+                                <p>"Five" = <input type="number" id="magic6" class="math-input"> letters</p>
+                            </div>
+                            <div class="step">
+                                <p>"Four" = <input type="number" id="magic7" class="math-input"> letters</p>
+                            </div>
+                        </div>
+                        <p>The magic always ends with: <input type="text" id="magicEnd" class="math-input" style="width: 100px;"></p>
+                        <button class="ppt-button check-button" onclick="checkMagic()">Check the Magic</button>
+                        <div class="answer" id="magicResult"></div>
+                    </div>
+                </div>
+                <div class="discovery-box">
+                    <h4>Mathematical Magic!</h4>
+                    <p>No matter which number you start with, this counting pattern always ends with "FOUR"!</p>
+                </div>
+            </div>
+
+            <!-- Slide 13: Numbers on a Line to 400 -->
+            <div class="slide">
+                <h1>The Next Hundred Number</h1>
+                <div class="thinking-prompt">
+                    We've learned about one hundred, two hundred, three hundred... What comes next?
+                </div>
+                <div class="practice-area">
+                    <h3>Complete the Pattern</h3>
+                    <div class="number-line">
+                        <div class="number-point">0</div>
+                        <div class="number-point">100</div>
+                        <div class="number-point">200</div>
+                        <div class="number-point">300</div>
+                        <div class="number-point" style="background: #ffd700;">?</div>
+                    </div>
+                    <div class="workspace">
+                        <p>The pattern is: One hundred, two hundred, three hundred, ...</p>
+                        <p>The next number is: <input type="text" id="nextHundred" class="math-input" style="width: 150px;"></p>
+                        <p>In numerals: <input type="number" id="nextHundredNum" class="math-input"></p>
+                        <p>Can you show 400 using place value?</p>
+                        <p>400 = <input type="number" id="h400" class="math-input"> hundreds + <input type="number" id="t400" class="math-input"> tens + <input type="number" id="o400" class="math-input"> ones</p>
+                        <button class="ppt-button check-button" onclick="checkFourHundred()">Check My Answer</button>
+                        <div class="answer" id="fourHundredResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Advanced Number Line Work -->
+            <div class="slide">
+                <h1>Number Line Detective Work</h1>
+                <div class="interactive-card">
+                    <h3>Finding Number Positions</h3>
+                    <p>Teji and Jojo need help placing numbers on different number lines.</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Number Placement Challenge</h3>
+                    <div class="workspace">
+                        <p><strong>Challenge 1:</strong> Place 216, 243, 257 on a line from 200 to 260</p>
+                        <div class="number-line">
+                            <div class="number-point">200</div>
+                            <div class="number-point">220</div>
+                            <div class="number-point">240</div>
+                            <div class="number-point">260</div>
+                        </div>
+                        <p>216 is closest to: <input type="number" id="close216" class="math-input"></p>
+                        <p>243 is closest to: <input type="number" id="close243" class="math-input"></p>
+                        <p>257 is closest to: <input type="number" id="close257" class="math-input"></p>
+                        
+                        <p><strong>Challenge 2:</strong> How far is 387 from 400?</p>
+                        <p>387 to 400 = <input type="number" id="distance387" class="math-input"> steps</p>
+                        
+                        <button class="ppt-button check-button" onclick="checkAdvancedLine()">Check Placement</button>
+                        <div class="answer" id="advancedLineResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15: Sweet Shop Mathematics -->
+            <div class="slide">
+                <h1>Farooq Chacha's Sweet Shop</h1>
+                <div class="interactive-card">
+                    <h3>Counting Sweets by Hundreds</h3>
+                    <p>Teji and Jojo visit Farooq Chacha's sweet shop after all their exploring!</p>
+                    <p>The sweets are arranged in neat hundreds.</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Sweet Counting Challenge</h3>
+                    <div class="workspace">
+                        <p>Each tray has 100 sweets arranged in a 10×10 grid.</p>
+                        
+                        <p><strong>Mysore Pak:</strong> 4 full trays + 23 extra pieces</p>
+                        <p>Total Mysore pak: <input type="number" id="mysore" class="math-input"></p>
+                        
+                        <p><strong>Laddoos:</strong> 3 full trays + 76 extra pieces</p>
+                        <p>Total laddoos: <input type="number" id="laddoos" class="math-input"></p>
+                        
+                        <p><strong>Dhoklas:</strong> 2 full trays + 89 extra pieces</p>
+                        <p>Total dhoklas: <input type="number" id="dhoklas" class="math-input"></p>
+                        
+                        <p>If one more tray is filled with laddoos, how many more needed?</p>
+                        <p>More laddoos needed: <input type="number" id="moreLaddoos" class="math-input"></p>
+                        
+                        <button class="ppt-button check-button" onclick="checkSweets()">Check Sweet Count</button>
+                        <div class="answer" id="sweetsResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16: Apartment House Numbers -->
+            <div class="slide">
+                <h1>Hop Hundreds Home</h1>
+                <div class="interactive-card">
+                    <h3>The Big Apartment Building</h3>
+                    <p>Teji and Jojo see a huge apartment with house numbers in a pattern!</p>
+                    <p>Can you find the missing house numbers?</p>
+                </div>
+                <div class="practice-area">
+                    <h3>House Number Pattern</h3>
+                    <div class="workspace">
+                        <p>Look at this pattern:</p>
+                        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 20px 0;">
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">111</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">112</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">113</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">114</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">115</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">121</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">122</div>
+                            <div style="background: #ffff99; padding: 10px; text-align: center;">?</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">124</div>
+                            <div style="background: #f0f0f0; padding: 10px; text-align: center;">125</div>
+                        </div>
+                        <p>The missing number is: <input type="number" id="house1" class="math-input"></p>
+                        <p>If 105 is one floor above what number? <input type="number" id="floor1" class="math-input"></p>
+                        <p>House number pattern rule: Move right = +1, Move up = +<input type="number" id="pattern1" class="math-input"></p>
+                        <button class="ppt-button check-button" onclick="checkHouseNumbers()">Check Pattern</button>
+                        <div class="answer" id="houseNumbersResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 17: Who Am I? Number Riddles -->
+            <div class="slide">
+                <h1>Number Riddles - Who Am I?</h1>
+                <div class="practice-area">
+                    <h3>Solve These Number Mysteries!</h3>
+                    <div class="slide-grid">
+                        <div class="interactive-card">
+                            <h4>Mystery Number 1</h4>
+                            <p>I have digits 9, 1 and 5.</p>
+                            <p>I am less than 200.</p>
+                            <p>I have 9 ones.</p>
+                            <p>Who am I? <input type="number" id="mystery1" class="math-input"></p>
+                        </div>
+                        <div class="interactive-card">
+                            <h4>Mystery Number 2</h4>
+                            <p>I am greater than 300 but less than 400.</p>
+                            <p>I have no tens.</p>
+                            <p>My ones and hundreds digits are the same.</p>
+                            <p>Who am I? <input type="number" id="mystery2" class="math-input"></p>
+                        </div>
+                        <div class="interactive-card">
+                            <h4>Mystery Number 3</h4>
+                            <p>I am a 3-digit number.</p>
+                            <p>I have only digits 4 and 0.</p>
+                            <p>Who am I? <input type="number" id="mystery3" class="math-input"></p>
+                        </div>
+                    </div>
+                    <button class="ppt-button check-button" onclick="checkMysteries()">Solve All Mysteries</button>
+                    <div class="answer" id="mysteriesResult"></div>
+                </div>
+                <div class="thinking-prompt">
+                    Can you create your own number riddle for your friends to solve?
+                </div>
+            </div>
+
+            <!-- Slide 18: Understanding Hundreds, Tens, Ones -->
+            <div class="slide">
+                <h1>Sweet Packing with H-T-O</h1>
+                <div class="interactive-card">
+                    <h3>Arvind Dada's Packing System</h3>
+                    <p>Arvind Dada packs sweets in boxes of 100 (H), packets of 10 (T), and loose sweets (O).</p>
+                    <p>Each house gets sweets equal to their house number!</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Packing Practice</h3>
+                    <div class="workspace">
+                        <div class="hto-table">
+                            <div class="hto-header">House Number</div>
+                            <div class="hto-header">H (Hundreds)</div>
+                            <div class="hto-header">T (Tens)</div>
+                            <div class="hto-header">O (Ones)</div>
+                            <div class="hto-cell">275</div>
+                            <div class="hto-cell"><input type="number" id="h275" class="math-input" style="width: 50px;"></div>
+                            <div class="hto-cell"><input type="number" id="t275" class="math-input" style="width: 50px;"></div>
+                            <div class="hto-cell"><input type="number" id="o275" class="math-input" style="width: 50px;"></div>
+                            <div class="hto-cell">423</div>
+                            <div class="hto-cell"><input type="number" id="h423" class="math-input" style="width: 50px;"></div>
+                            <div class="hto-cell"><input type="number" id="t423" class="math-input" style="width: 50px;"></div>
+                            <div class="hto-cell"><input type="number" id="o423" class="math-input" style="width: 50px;"></div>
+                        </div>
+                        <p>How many boxes of 10 fit in a box of 100? <input type="number" id="tenInHundred" class="math-input"></p>
+                        <button class="ppt-button check-button" onclick="checkPacking()">Check Packing</button>
+                        <div class="answer" id="packingResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 19: Number Comparison with Signs -->
+            <div class="slide">
+                <h1>Comparing Numbers - Greater Than and Less Than</h1>
+                <div class="interactive-card">
+                    <h3>Who Has More Laddoos?</h3>
+                    <p>Let's learn to compare numbers using the "hungry alligator" signs!</p>
+                    <p>The alligator's mouth always opens toward the bigger number.</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Comparison Practice</h3>
+                    <div class="workspace">
+                        <div class="comparison-visual">
+                            <div class="comparison-number">487</div>
+                            <select id="comp1" class="math-input">
+                                <option value="">?</option>
+                                <option value=">">></option>
+                                <option value="<"><</option>
+                            </select>
+                            <div class="comparison-number">423</div>
+                        </div>
+                        <div class="comparison-visual">
+                            <div class="comparison-number">199</div>
+                            <select id="comp2" class="math-input">
+                                <option value="">?</option>
+                                <option value=">">></option>
+                                <option value="<"><</option>
+                            </select>
+                            <div class="comparison-number">201</div>
+                        </div>
+                        <div class="comparison-visual">
+                            <div class="comparison-number">285</div>
+                            <select id="comp3" class="math-input">
+                                <option value="">?</option>
+                                <option value=">">></option>
+                                <option value="<"><</option>
+                            </select>
+                            <div class="comparison-number">275</div>
+                        </div>
+                        <button class="ppt-button check-button" onclick="checkComparison()">Check Comparisons</button>
+                        <div class="answer" id="comparisonResult"></div>
+                    </div>
+                </div>
+                <div class="discovery-box">
+                    <h4>Comparison Strategy</h4>
+                    <p>Compare hundreds first, then tens, then ones. The first different digit determines which number is larger!</p>
+                </div>
+            </div>
+
+            <!-- Slide 20: Making Numbers with Digits -->
+            <div class="slide">
+                <h1>Creating Numbers with Given Digits</h1>
+                <div class="thinking-prompt">
+                    Using the digits 3, 2, and 4, how many different 3-digit numbers can you make?
+                </div>
+                <div class="practice-area">
+                    <h3>Number Making Challenge</h3>
+                    <div class="workspace">
+                        <p><strong>Rule 1:</strong> Use digits 3, 2, 4 without repeating</p>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0;">
+                            <input type="number" id="make1" class="math-input">
+                            <input type="number" id="make2" class="math-input">
+                            <input type="number" id="make3" class="math-input">
+                            <input type="number" id="make4" class="math-input">
+                            <input type="number" id="make5" class="math-input">
+                            <input type="number" id="make6" class="math-input">
+                        </div>
+                        <p>Greatest number: <input type="number" id="greatest1" class="math-input"></p>
+                        <p>Smallest number: <input type="number" id="smallest1" class="math-input"></p>
+                        
+                        <p><strong>Rule 2:</strong> Use digits 3, 2, 4 with repetition allowed</p>
+                        <p>Largest possible: <input type="number" id="largest2" class="math-input"></p>
+                        <p>Smallest possible: <input type="number" id="smallest2" class="math-input"></p>
+                        
+                        <button class="ppt-button check-button" onclick="checkMaking()">Check My Numbers</button>
+                        <div class="answer" id="makingResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 21: Ordering Numbers -->
+            <div class="slide">
+                <h1>Arranging Numbers in Order</h1>
+                <div class="interactive-card">
+                    <h3>Smallest to Biggest and Vice Versa</h3>
+                    <p>Let's practice arranging numbers in ascending and descending order!</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Ordering Practice</h3>
+                    <div class="workspace">
+                        <p><strong>Arrange from smallest to biggest:</strong></p>
+                        <p>Numbers: 456, 389, 207, 99, 110</p>
+                        <div style="display: flex; gap: 10px; align-items: center; margin: 15px 0;">
+                            <input type="number" id="asc1" class="math-input">
+                            <span><</span>
+                            <input type="number" id="asc2" class="math-input">
+                            <span><</span>
+                            <input type="number" id="asc3" class="math-input">
+                            <span><</span>
+                            <input type="number" id="asc4" class="math-input">
+                            <span><</span>
+                            <input type="number" id="asc5" class="math-input">
+                        </div>
+                        
+                        <p><strong>Arrange from biggest to smallest:</strong></p>
+                        <p>Numbers: 67, 376, 294, 249, 494</p>
+                        <div style="display: flex; gap: 10px; align-items: center; margin: 15px 0;">
+                            <input type="number" id="desc1" class="math-input">
+                            <span>></span>
+                            <input type="number" id="desc2" class="math-input">
+                            <span>></span>
+                            <input type="number" id="desc3" class="math-input">
+                            <span>></span>
+                            <input type="number" id="desc4" class="math-input">
+                            <span>></span>
+                            <input type="number" id="desc5" class="math-input">
+                        </div>
+                        
+                        <button class="ppt-button check-button" onclick="checkOrdering()">Check My Order</button>
+                        <div class="answer" id="orderingResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 22: Number Hunt Activity -->
+            <div class="slide">
+                <h1>Number Hunt Challenge</h1>
+                <div class="interactive-card">
+                    <h3>Finding Special Numbers</h3>
+                    <p>Let's hunt for numbers with specific properties!</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Hunt for Numbers with 5</h3>
+                    <div class="workspace">
+                        <p><strong>Find all numbers between 200 and 300 that have 5 as a digit:</strong></p>
+                        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 20px 0;">
+                            <input type="number" id="hunt1" class="math-input">
+                            <input type="number" id="hunt2" class="math-input">
+                            <input type="number" id="hunt3" class="math-input">
+                            <input type="number" id="hunt4" class="math-input">
+                            <input type="number" id="hunt5" class="math-input">
+                            <input type="number" id="hunt6" class="math-input">
+                            <input type="number" id="hunt7" class="math-input">
+                            <input type="number" id="hunt8" class="math-input">
+                            <input type="number" id="hunt9" class="math-input">
+                            <input type="number" id="hunt10" class="math-input">
+                        </div>
+                        <p>Is 245 one of them? <select id="is245" class="math-input">
+                            <option value="">Choose...</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select></p>
+                        <button class="ppt-button check-button" onclick="checkHunt()">Check My Hunt</button>
+                        <div class="answer" id="huntResult"></div>
+                    </div>
+                </div>
+                <div class="thinking-prompt">
+                    Can you find patterns in where the 5 appears? In the hundreds place? Tens place? Ones place?
+                </div>
+            </div>
+
+            <!-- Slide 23: Pattern Recognition -->
+            <div class="slide">
+                <h1>Amazing Number Patterns</h1>
+                <div class="interactive-card">
+                    <h3>Spring Leap Homes</h3>
+                    <p>Look at these house numbers in a special apartment building!</p>
+                    <p>Can you find the pattern?</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Pattern Discovery</h3>
+                    <div class="workspace">
+                        <div style="background: #f0f0f0; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <p>House numbers shown: 401, 410, 419, 455, 482, 491</p>
+                        </div>
+                        <p>What do you notice about these numbers?</p>
+                        <p>Pattern in tens place: <input type="text" id="pattern1" class="math-input" style="width: 150px;"></p>
+                        <p>Pattern in ones place: <input type="text" id="pattern2" class="math-input" style="width: 150px;"></p>
+                        <p>What's the rule for moving from one house to the next?</p>
+                        <p>The pattern rule: <input type="text" id="patternRule" class="math-input" style="width: 200px;"></p>
+                        <button class="ppt-button check-button" onclick="checkPatterns()">Check Pattern</button>
+                        <div class="answer" id="patternsResult"></div>
+                    </div>
+                </div>
+                <div class="discovery-box">
+                    <h4>Pattern Power!</h4>
+                    <p>Finding patterns helps us predict what comes next and understand mathematical relationships!</p>
+                </div>
+            </div>
+
+            <!-- Slide 24: Advanced Problem Solving -->
+            <div class="slide">
+                <h1>Advanced Problem Solving</h1>
+                <div class="interactive-card">
+                    <h3>Multi-Step Challenges</h3>
+                    <p>Let's solve some complex problems using everything we've learned!</p>
+                </div>
+                <div class="practice-area">
+                    <h3>Challenge Problems</h3>
+                    <div class="workspace">
+                        <p><strong>Problem 1:</strong> A shop has 387 items. How many more needed to reach 400?</p>
+                        <p>Answer: <input type="number" id="prob1" class="math-input"></p>
+                        
+                        <p><strong>Problem 2:</strong> House numbers go: 128, 138, 148, ?, ?, 178</p>
+                        <p>Missing numbers: <input type="number" id="prob2a" class="math-input"> and <input type="number" id="prob2b" class="math-input"></p>
+                        
+                        <p><strong>Problem 3:</strong> Compare and arrange: 256, 265, 625, 562, 652</p>
+                        <p>Smallest to largest:</p>
+                        <div style="display: flex; gap: 10px; align-items: center; margin: 15px 0;">
+                            <input type="number" id="prob3a" class="math-input">
+                            <input type="number" id="prob3b" class="math-input">
+                            <input type="number" id="prob3c" class="math-input">
+                            <input type="number" id="prob3d" class="math-input">
+                            <input type="number" id="prob3e" class="math-input">
+                        </div>
+                        
+                        <button class="ppt-button check-button" onclick="checkAdvanced()">Check Solutions</button>
+                        <div class="answer" id="advancedResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 25: Chapter Summary -->
+            <div class="slide">
+                <h1>Our Mathematical Mela Journey Summary</h1>
+                <div class="slide-grid">
+                    <div class="interactive-card">
+                        <h3>Concepts We Mastered</h3>
+                        <ul>
+                            <li><strong>Counting Beyond 200:</strong> Up to 400 and beyond</li>
+                            <li><strong>Place Value:</strong> Hundreds, Tens, and Ones</li>
+                            <li><strong>Number Patterns:</strong> Sequences and relationships</li>
+                            <li><strong>Number Lines:</strong> Positioning and comparison</li>
+                            <li><strong>Comparison:</strong> Greater than and less than</li>
+                            <li><strong>Number Formation:</strong> Making numbers with digits</li>
+                        </ul>
+                    </div>
+                    <div class="interactive-card">
+                        <h3>Real-World Applications</h3>
+                        <ul>
+                            <li>Counting objects at fairs and markets</li>
+                            <li>Understanding house numbering systems</li>
+                            <li>Organizing items by hundreds, tens, ones</li>
+                            <li>Playing number guessing games</li>
+                            <li>Finding patterns in everyday life</li>
+                            <li>Solving practical counting problems</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="discovery-box" style="text-align: center; margin-top: 30px;">
+                    <h2>The Big Mathematical Idea</h2>
+                    <p style="font-size: 1.3rem; line-height: 1.8;">
+                        Numbers beyond 100 follow the same patterns we learned with smaller numbers. 
+                        Understanding place value helps us work with any size number confidently. 
+                        Mathematics is a powerful tool for organizing, comparing, and understanding 
+                        the quantities we see in our world - from counting triangular decorations 
+                        at a mela to finding house numbers in apartment buildings!
+                    </p>
+                    <div style="font-size: 2rem; margin: 25px 0;">
+                        🎪 ❤️ 🔢 ❤️ 🎪
+                    </div>
+                    <h2 style="color: #667eea;">Keep Exploring the House of Hundreds!</h2>
+                </div>
+            </div>
+
+            <!-- Slide 26: Thank You -->
+            <div class="slide cover-slide">
+                <div style="text-align: center; z-index: 2;">
+                    <div style="font-size: 4rem; margin-bottom: 30px;">🙏 Thank You! 🙏</div>
+                    <h2 style="margin-bottom: 25px;">Happy Learning with Numbers!</h2>
+                    <div style="font-size: 1.4rem; margin-bottom: 30px;">Remember: Numbers are everywhere around us, and understanding them helps us make sense of our world!</div>
+                    <div style="display: flex; gap: 30px; font-size: 2.5rem; justify-content: center; z-index: 2;">
+                        <span>📚</span><span>🎪</span><span>🔢</span><span>🎯</span><span>🌟</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="ppt-slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">26</span>
+        </div>
+
+        <div class="ppt-navigation">
+            <button class="ppt-nav-btn" id="prevBtn" onclick="previousSlide()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="ppt-nav-btn" onclick="toggleFullscreen()">
+                <i class="fas fa-expand"></i>
+            </button>
+            <button class="ppt-nav-btn" id="nextBtn" onclick="nextSlide()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="ppt-progress">
+            <div class="ppt-progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        let slides = [];
+        let totalSlides = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            slides = document.querySelectorAll('.slide');
+            totalSlides = slides.length;
+            
+            document.getElementById('totalSlides').textContent = totalSlides;
+            showSlide(0);
+        });
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            if (slides[index]) {
+                slides[index].classList.add('active');
+            }
+            
+            document.getElementById('currentSlide').textContent = index + 1;
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+            
+            const progress = ((index + 1) / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Keyboard controls
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case 'ArrowRight':
+                case ' ':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    previousSlide();
+                    break;
+                case 'Escape':
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    }
+                    break;
+            }
+        });
+
+        // Click to advance
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('button') && !e.target.closest('.ppt-navigation') && !e.target.closest('input') && !e.target.closest('select')) {
+                nextSlide();
+            }
+        });
+
+        // Interactive Functions
+        function showAnswer(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.classList.add('show');
+            }
+        }
+
+        // Enhanced feedback function with proper number display
+        function createFeedback(isCorrect, userAnswer, correctAnswer, explanation) {
+            const feedbackClass = isCorrect ? 'correct' : 'incorrect';
+            const icon = isCorrect ? '✅' : '❌';
+            return `<div class="answer-feedback ${feedbackClass}" style="margin: 5px 0; padding: 8px; border-radius: 5px; ${isCorrect ? 'background: #d4edda; border-left: 4px solid #28a745;' : 'background: #f8d7da; border-left: 4px solid #dc3545;'}">
+                        ${icon} Your answer: <strong>${userAnswer}</strong> 
+                        ${isCorrect ? 'Correct!' : `Try again! Answer: <strong>${correctAnswer}</strong>`}
+                        ${explanation ? `<br><small>${explanation}</small>` : ''}
+                    </div>`;
+        }
+
+        // FIXED: Updated triangle counting function to match the new visual (5 rows × 50 = 250)
+        function checkTriangles() {
+            const lines = parseInt(document.getElementById('lines').value) || 0;
+            const totalTriangles = parseInt(document.getElementById('totalTriangles').value) || 0;
+            const finalTriangles = parseInt(document.getElementById('finalTriangles').value) || 0;
+            
+            let feedback = "<h4>Triangular Torans Counting Check:</h4>";
+            feedback += createFeedback(lines === 5, lines, 5, "Count the rows of triangles carefully - there are 5 rows");
+            feedback += createFeedback(totalTriangles === 5, totalTriangles, 5, "Number of rows = 5");
+            feedback += createFeedback(finalTriangles === 250, finalTriangles, 250, "5 rows × 50 triangles = 250 total triangles");
+            
+            document.getElementById('trianglesResult').innerHTML = feedback;
+            document.getElementById('trianglesResult').classList.add('show');
+        }
+
+        function checkBangles() {
+            const hundreds = parseInt(document.getElementById('hundreds').value) || 0;
+            const remainder = parseInt(document.getElementById('remainder').value) || 0;
+            const total280 = parseInt(document.getElementById('total280').value) || 0;
+            
+            let feedback = "<h4>Bangles Counting Check:</h4>";
+            feedback += createFeedback(hundreds === 200, hundreds, 200, "2 hundreds = 200");
+            feedback += createFeedback(remainder === 80, remainder, 80, "80 more bangles");
+            feedback += createFeedback(total280 === 280, total280, 280, "200 + 80 = 280 bangles");
+            
+            document.getElementById('banglesResult').innerHTML = feedback;
+            document.getElementById('banglesResult').classList.add('show');
+        }
+
+        function checkToffees() {
+            const step1 = parseInt(document.getElementById('step1').value) || 0;
+            const step2a = parseInt(document.getElementById('step2a').value) || 0;
+            const step2b = parseInt(document.getElementById('step2b').value) || 0;
+            const totalToffees = parseInt(document.getElementById('totalToffees').value) || 0;
+            
+            let feedback = "<h4>Toffees Counting Check:</h4>";
+            feedback += createFeedback(step1 === 299, step1, 299, "298 + 1 = 299");
+            feedback += createFeedback(step2a === 299 && step2b === 300, `${step2a} + 1 = ${step2b}`, "299 + 1 = 300", "Adding one more reaches 300");
+            feedback += createFeedback(totalToffees === 300, totalToffees, 300, "Total toffees = 300");
+            
+            document.getElementById('toffeesResult').innerHTML = feedback;
+            document.getElementById('toffeesResult').classList.add('show');
+        }
+
+        function checkComparisons() {
+            const moreTriangles = parseInt(document.getElementById('moreTriangles').value) || 0;
+            const lessBangles = parseInt(document.getElementById('lessBangles').value) || 0;
+            const moreBanglesTriangles = document.getElementById('moreBanglesTriangles').value.toLowerCase();
+            
+            let feedback = "<h4>Comparison Check:</h4>";
+            feedback += createFeedback(moreTriangles === 50, moreTriangles, 50, "300 - 250 = 50 more triangles needed");
+            feedback += createFeedback(lessBangles === 20, lessBangles, 20, "300 - 280 = 20 bangles less than 300");
+            feedback += createFeedback(moreBanglesTriangles === 'bangles', moreBanglesTriangles, 'bangles', "280 bangles > 250 triangles");
+            
+            document.getElementById('comparisonsResult').innerHTML = feedback;
+            document.getElementById('comparisonsResult').classList.add('show');
+        }
+
+        function checkSequences() {
+            const seq1 = parseInt(document.getElementById('seq1').value) || 0;
+            const seq2 = parseInt(document.getElementById('seq2').value) || 0;
+            const seq3 = parseInt(document.getElementById('seq3').value) || 0;
+            const seq4 = parseInt(document.getElementById('seq4').value) || 0;
+            const seq5 = parseInt(document.getElementById('seq5').value) || 0;
+            const seq6 = parseInt(document.getElementById('seq6').value) || 0;
+            const seq7 = parseInt(document.getElementById('seq7').value) || 0;
+            
+            let feedback = "<h4>Number Sequences Check:</h4>";
+            feedback += createFeedback(seq1 === 213, seq1, 213, "212 + 1 = 213");
+            feedback += createFeedback(seq2 === 214, seq2, 214, "213 + 1 = 214");
+            feedback += createFeedback(seq3 === 215, seq3, 215, "214 + 1 = 215");
+            feedback += createFeedback(seq4 === 293, seq4, 293, "294 - 1 = 293");
+            feedback += createFeedback(seq5 === 296, seq5, 296, "295 + 1 = 296");
+            feedback += createFeedback(seq6 === 297, seq6, 297, "296 + 1 = 297");
+            feedback += createFeedback(seq7 === 298, seq7, 298, "297 + 1 = 298");
+            
+            document.getElementById('sequencesResult').innerHTML = feedback;
+            document.getElementById('sequencesResult').classList.add('show');
+        }
+
+        function checkPlaceValue() {
+            const h235 = parseInt(document.getElementById('h235').value) || 0;
+            const t235 = parseInt(document.getElementById('t235').value) || 0;
+            const o235 = parseInt(document.getElementById('o235').value) || 0;
+            const place1 = parseInt(document.getElementById('place1').value) || 0;
+            const place2 = parseInt(document.getElementById('place2').value) || 0;
+            const place3 = parseInt(document.getElementById('place3').value) || 0;
+            const subtract235 = parseInt(document.getElementById('subtract235').value) || 0;
+            
+            let feedback = "<h4>Place Value Check:</h4>";
+            feedback += createFeedback(h235 === 2 && t235 === 3 && o235 === 5, `${h235}, ${t235}, ${o235}`, "2, 3, 5", "235 has 2 hundreds, 3 tens, 5 ones");
+            feedback += createFeedback(place1 === 200 && place2 === 30 && place3 === 5, `${place1} + ${place2} + ${place3}`, "200 + 30 + 5", "Break down by place values");
+            feedback += createFeedback(subtract235 === 15, subtract235, 15, "235 = 250 - 15");
+            
+            document.getElementById('placeValueResult').innerHTML = feedback;
+            document.getElementById('placeValueResult').classList.add('show');
+        }
+
+        function checkNumberLine() {
+            const before235 = parseInt(document.getElementById('before235').value) || 0;
+            const after235 = parseInt(document.getElementById('after235').value) || 0;
+            const before216 = parseInt(document.getElementById('before216').value) || 0;
+            const after216 = parseInt(document.getElementById('after216').value) || 0;
+            const before280 = parseInt(document.getElementById('before280').value) || 0;
+            const after280 = parseInt(document.getElementById('after280').value) || 0;
+            
+            let feedback = "<h4>Number Line Placement Check:</h4>";
+            feedback += createFeedback(before235 === 200 && after235 === 300, `${before235} and ${after235}`, "200 and 300", "235 is between 200 and 300");
+            feedback += createFeedback(before216 === 200 && after216 === 300, `${before216} and ${after216}`, "200 and 300", "216 is between 200 and 300");
+            feedback += createFeedback(before280 === 200 && after280 === 300, `${before280} and ${after280}`, "200 and 300", "280 is between 200 and 300");
+            
+            document.getElementById('numberLineResult').innerHTML = feedback;
+            document.getElementById('numberLineResult').classList.add('show');
+        }
+
+        function checkSlider() {
+            const inc1 = parseInt(document.getElementById('inc1').value) || 0;
+            const inc10 = parseInt(document.getElementById('inc10').value) || 0;
+            const dec2 = parseInt(document.getElementById('dec2').value) || 0;
+            const dec10 = parseInt(document.getElementById('dec10').value) || 0;
+            const inc20 = parseInt(document.getElementById('inc20').value) || 0;
+            
+            let feedback = "<h4>Number Slider Check:</h4>";
+            feedback += createFeedback(inc1 === 286, inc1, 286, "285 + 1 = 286");
+            feedback += createFeedback(inc10 === 157, inc10, 157, "147 + 10 = 157");
+            feedback += createFeedback(dec2 === 365, dec2, 365, "367 - 2 = 365");
+            feedback += createFeedback(dec10 === 279, dec10, 279, "289 - 10 = 279");
+            feedback += createFeedback(inc20 === 310, inc20, 310, "290 + 20 = 310");
+            
+            document.getElementById('sliderResult').innerHTML = feedback;
+            document.getElementById('sliderResult').classList.add('show');
+        }
+
+        function checkFlag() {
+            const flag1 = document.getElementById('flag1').value;
+            const secret = parseInt(document.getElementById('secret').value) || 0;
+            
+            let feedback = "<h4>Flag Game Logic Check:</h4>";
+            feedback += createFeedback(flag1 === 'larger', flag1, 'larger', "Flag points right means the secret number is larger than 205");
+            feedback += createFeedback(secret === 207, secret, 207, "Between 205 and 208, and no flag at 207 means 207 is correct");
+            
+            document.getElementById('flagResult').innerHTML = feedback;
+            document.getElementById('flagResult').classList.add('show');
+        }
+
+        function checkMagic() {
+            const magic1 = parseInt(document.getElementById('magic1').value) || 0;
+            const magic2 = parseInt(document.getElementById('magic2').value) || 0;
+            const magic3 = parseInt(document.getElementById('magic3').value) || 0;
+            const magic4 = parseInt(document.getElementById('magic4').value) || 0;
+            const magic5 = parseInt(document.getElementById('magic5').value) || 0;
+            const magic6 = parseInt(document.getElementById('magic6').value) || 0;
+            const magic7 = parseInt(document.getElementById('magic7').value) || 0;
+            const magicEnd = document.getElementById('magicEnd').value.toLowerCase();
+            
+            let feedback = "<h4>Magical Count Check:</h4>";
+            feedback += createFeedback(magic1 === 23, magic1, 23, "Count letters in 'Two hundred and thirty five'");
+            feedback += createFeedback(magic2 === 11, magic2, 11, "Count letters in 'Twenty-three'");
+            feedback += createFeedback(magic3 === 6, magic3, 6, "Count letters in 'Eleven'");
+            feedback += createFeedback(magic4 === 3, magic4, 3, "Count letters in 'Six'");
+            feedback += createFeedback(magic5 === 5, magic5, 5, "Count letters in 'Three'");
+            feedback += createFeedback(magic6 === 4, magic6, 4, "Count letters in 'Five'");
+            feedback += createFeedback(magic7 === 4, magic7, 4, "Count letters in 'Four'");
+            feedback += createFeedback(magicEnd === 'four', magicEnd, 'four', "The magic always ends with FOUR!");
+            
+            document.getElementById('magicResult').innerHTML = feedback;
+            document.getElementById('magicResult').classList.add('show');
+        }
+
+        function checkFourHundred() {
+            const nextHundred = document.getElementById('nextHundred').value.toLowerCase();
+            const nextHundredNum = parseInt(document.getElementById('nextHundredNum').value) || 0;
+            const h400 = parseInt(document.getElementById('h400').value) || 0;
+            const t400 = parseInt(document.getElementById('t400').value) || 0;
+            const o400 = parseInt(document.getElementById('o400').value) || 0;
+            
+            let feedback = "<h4>Four Hundred Check:</h4>";
+            feedback += createFeedback(nextHundred.includes('four hundred'), nextHundred, 'four hundred', "The next hundred after 300 is four hundred");
+            feedback += createFeedback(nextHundredNum === 400, nextHundredNum, 400, "400 in numerals");
+            feedback += createFeedback(h400 === 4 && t400 === 0 && o400 === 0, `${h400}, ${t400}, ${o400}`, "4, 0, 0", "400 = 4 hundreds + 0 tens + 0 ones");
+            
+            document.getElementById('fourHundredResult').innerHTML = feedback;
+            document.getElementById('fourHundredResult').classList.add('show');
+        }
+
+        function checkAdvancedLine() {
+            const close216 = parseInt(document.getElementById('close216').value) || 0;
+            const close243 = parseInt(document.getElementById('close243').value) || 0;
+            const close257 = parseInt(document.getElementById('close257').value) || 0;
+            const distance387 = parseInt(document.getElementById('distance387').value) || 0;
+            
+            let feedback = "<h4>Advanced Number Line Check:</h4>";
+            feedback += createFeedback(close216 === 220, close216, 220, "216 is closest to 220");
+            feedback += createFeedback(close243 === 240, close243, 240, "243 is closest to 240");
+            feedback += createFeedback(close257 === 260, close257, 260, "257 is closest to 260");
+            feedback += createFeedback(distance387 === 13, distance387, 13, "400 - 387 = 13 steps");
+            
+            document.getElementById('advancedLineResult').innerHTML = feedback;
+            document.getElementById('advancedLineResult').classList.add('show');
+        }
+
+        function checkSweets() {
+            const mysore = parseInt(document.getElementById('mysore').value) || 0;
+            const laddoos = parseInt(document.getElementById('laddoos').value) || 0;
+            const dhoklas = parseInt(document.getElementById('dhoklas').value) || 0;
+            const moreLaddoos = parseInt(document.getElementById('moreLaddoos').value) || 0;
+            
+            let feedback = "<h4>Sweet Shop Count Check:</h4>";
+            feedback += createFeedback(mysore === 423, mysore, 423, "4 × 100 + 23 = 423 Mysore pak");
+            feedback += createFeedback(laddoos === 376, laddoos, 376, "3 × 100 + 76 = 376 laddoos");
+            feedback += createFeedback(dhoklas === 289, dhoklas, 289, "2 × 100 + 89 = 289 dhoklas");
+            feedback += createFeedback(moreLaddoos === 24, moreLaddoos, 24, "100 - 76 = 24 more laddoos needed");
+            
+            document.getElementById('sweetsResult').innerHTML = feedback;
+            document.getElementById('sweetsResult').classList.add('show');
+        }
+
+        function checkHouseNumbers() {
+            const house1 = parseInt(document.getElementById('house1').value) || 0;
+            const floor1 = parseInt(document.getElementById('floor1').value) || 0;
+            const pattern1 = parseInt(document.getElementById('pattern1').value) || 0;
+            
+            let feedback = "<h4>House Number Pattern Check:</h4>";
+            feedback += createFeedback(house1 === 123, house1, 123, "Following the pattern: 121, 122, 123, 124");
+            feedback += createFeedback(floor1 === 105, floor1, 105, "115 is one floor above 105");
+            feedback += createFeedback(pattern1 === 10, pattern1, 10, "Moving up = +10 (next floor)");
+            
+            document.getElementById('houseNumbersResult').innerHTML = feedback;
+            document.getElementById('houseNumbersResult').classList.add('show');
+        }
+
+        function checkMysteries() {
+            const mystery1 = parseInt(document.getElementById('mystery1').value) || 0;
+            const mystery2 = parseInt(document.getElementById('mystery2').value) || 0;
+            const mystery3 = parseInt(document.getElementById('mystery3').value) || 0;
+            
+            let feedback = "<h4>Number Mysteries Check:</h4>";
+            feedback += createFeedback(mystery1 === 159, mystery1, 159, "Uses digits 9,1,5; less than 200; has 9 ones");
+            feedback += createFeedback(mystery2 === 303, mystery2, 303, "Between 300-400; no tens; same hundreds and ones digit");
+            feedback += createFeedback(mystery3 === 400, mystery3, 400, "3-digit number with only digits 4 and 0");
+            
+            document.getElementById('mysteriesResult').innerHTML = feedback;
+            document.getElementById('mysteriesResult').classList.add('show');
+        }
+
+        function checkPacking() {
+            const h275 = parseInt(document.getElementById('h275').value) || 0;
+            const t275 = parseInt(document.getElementById('t275').value) || 0;
+            const o275 = parseInt(document.getElementById('o275').value) || 0;
+            const h423 = parseInt(document.getElementById('h423').value) || 0;
+            const t423 = parseInt(document.getElementById('t423').value) || 0;
+            const o423 = parseInt(document.getElementById('o423').value) || 0;
+            const tenInHundred = parseInt(document.getElementById('tenInHundred').value) || 0;
+            
+            let feedback = "<h4>Sweet Packing Check:</h4>";
+            feedback += createFeedback(h275 === 2 && t275 === 7 && o275 === 5, `${h275}-${t275}-${o275}`, "2-7-5", "275 = 2 hundreds, 7 tens, 5 ones");
+            feedback += createFeedback(h423 === 4 && t423 === 2 && o423 === 3, `${h423}-${t423}-${o423}`, "4-2-3", "423 = 4 hundreds, 2 tens, 3 ones");
+            feedback += createFeedback(tenInHundred === 10, tenInHundred, 10, "One box of 100 contains 10 boxes of 10");
+            
+            document.getElementById('packingResult').innerHTML = feedback;
+            document.getElementById('packingResult').classList.add('show');
+        }
+
+        function checkComparison() {
+            const comp1 = document.getElementById('comp1').value;
+            const comp2 = document.getElementById('comp2').value;
+            const comp3 = document.getElementById('comp3').value;
+            
+            let feedback = "<h4>Number Comparison Check:</h4>";
+            feedback += createFeedback(comp1 === '>', comp1, '>', "487 > 423 (487 is greater than 423)");
+            feedback += createFeedback(comp2 === '<', comp2, '<', "199 < 201 (199 is less than 201)");
+            feedback += createFeedback(comp3 === '>', comp3, '>', "285 > 275 (285 is greater than 275)");
+            
+            document.getElementById('comparisonResult').innerHTML = feedback;
+            document.getElementById('comparisonResult').classList.add('show');
+        }
+
+        function checkMaking() {
+            const make1 = parseInt(document.getElementById('make1').value) || 0;
+            const make2 = parseInt(document.getElementById('make2').value) || 0;
+            const make3 = parseInt(document.getElementById('make3').value) || 0;
+            const make4 = parseInt(document.getElementById('make4').value) || 0;
+            const make5 = parseInt(document.getElementById('make5').value) || 0;
+            const make6 = parseInt(document.getElementById('make6').value) || 0;
+            const greatest1 = parseInt(document.getElementById('greatest1').value) || 0;
+            const smallest1 = parseInt(document.getElementById('smallest1').value) || 0;
+            const largest2 = parseInt(document.getElementById('largest2').value) || 0;
+            const smallest2 = parseInt(document.getElementById('smallest2').value) || 0;
+            
+            let feedback = "<h4>Number Making Check:</h4>";
+            const possibleNumbers = [234, 243, 324, 342, 423, 432];
+            const userNumbers = [make1, make2, make3, make4, make5, make6].filter(n => n > 0);
+            const validNumbers = userNumbers.every(num => possibleNumbers.includes(num));
+            
+            feedback += createFeedback(validNumbers, `Your numbers: ${userNumbers.join(', ')}`, "Valid combinations", "All should use digits 2,3,4 without repetition");
+            feedback += createFeedback(greatest1 === 432, greatest1, 432, "Greatest without repetition: 432");
+            feedback += createFeedback(smallest1 === 234, smallest1, 234, "Smallest without repetition: 234");
+            feedback += createFeedback(largest2 === 444, largest2, 444, "Largest with repetition: 444");
+            feedback += createFeedback(smallest2 === 222, smallest2, 222, "Smallest with repetition: 222");
+            
+            document.getElementById('makingResult').innerHTML = feedback;
+            document.getElementById('makingResult').classList.add('show');
+        }
+
+        function checkOrdering() {
+            const asc1 = parseInt(document.getElementById('asc1').value) || 0;
+            const asc2 = parseInt(document.getElementById('asc2').value) || 0;
+            const asc3 = parseInt(document.getElementById('asc3').value) || 0;
+            const asc4 = parseInt(document.getElementById('asc4').value) || 0;
+            const asc5 = parseInt(document.getElementById('asc5').value) || 0;
+            
+            const desc1 = parseInt(document.getElementById('desc1').value) || 0;
+            const desc2 = parseInt(document.getElementById('desc2').value) || 0;
+            const desc3 = parseInt(document.getElementById('desc3').value) || 0;
+            const desc4 = parseInt(document.getElementById('desc4').value) || 0;
+            const desc5 = parseInt(document.getElementById('desc5').value) || 0;
+            
+            let feedback = "<h4>Number Ordering Check:</h4>";
+            const correctAsc = [99, 110, 207, 389, 456];
+            const correctDesc = [494, 376, 294, 249, 67];
+            const userAsc = [asc1, asc2, asc3, asc4, asc5];
+            const userDesc = [desc1, desc2, desc3, desc4, desc5];
+            
+            const ascCorrect = JSON.stringify(userAsc) === JSON.stringify(correctAsc);
+            const descCorrect = JSON.stringify(userDesc) === JSON.stringify(correctDesc);
+            
+            feedback += createFeedback(ascCorrect, userAsc.join(' < '), correctAsc.join(' < '), "Ascending order (smallest to biggest)");
+            feedback += createFeedback(descCorrect, userDesc.join(' > '), correctDesc.join(' > '), "Descending order (biggest to smallest)");
+            
+            document.getElementById('orderingResult').innerHTML = feedback;
+            document.getElementById('orderingResult').classList.add('show');
+        }
+
+        function checkHunt() {
+            const huntInputs = [];
+            for(let i = 1; i <= 10; i++) {
+                const val = parseInt(document.getElementById(`hunt${i}`).value) || 0;
+                if(val > 0) huntInputs.push(val);
+            }
+            const is245 = document.getElementById('is245').value;
+            
+            const correctNumbers = [205, 215, 225, 235, 245, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 265, 275, 285, 295];
+            const validHunt = huntInputs.every(num => correctNumbers.includes(num));
+            
+            let feedback = "<h4>Number Hunt Check:</h4>";
+            feedback += createFeedback(validHunt, `Found: ${huntInputs.join(', ')}`, "Numbers with digit 5", "All numbers between 200-300 containing digit 5");
+            feedback += createFeedback(is245 === 'yes', is245, 'yes', "245 contains the digit 5, so it counts!");
+            feedback += "<p><strong>Complete list:</strong> 205, 215, 225, 235, 245, 250-259, 265, 275, 285, 295</p>";
+            
+            document.getElementById('huntResult').innerHTML = feedback;
+            document.getElementById('huntResult').classList.add('show');
+        }
+
+        function checkPatterns() {
+            const pattern1 = document.getElementById('pattern1').value.toLowerCase();
+            const pattern2 = document.getElementById('pattern2').value.toLowerCase();
+            const patternRule = document.getElementById('patternRule').value.toLowerCase();
+            
+            let feedback = "<h4>Pattern Recognition Check:</h4>";
+            feedback += createFeedback(pattern1.includes('increase') || pattern1.includes('up'), pattern1, "increasing/going up", "Tens place: 0→1→1→5→8→9 (increasing)");
+            feedback += createFeedback(pattern2.includes('increase') || pattern2.includes('up'), pattern2, "increasing/going up", "Ones place: 1→0→9→5→2→1 (varies)");
+            feedback += createFeedback(patternRule.includes('diagonal') || patternRule.includes('corner'), patternRule, "diagonal movement", "Houses are positioned diagonally in the building");
+            
+            document.getElementById('patternsResult').innerHTML = feedback;
+            document.getElementById('patternsResult').classList.add('show');
+        }
+
+        function checkAdvanced() {
+            const prob1 = parseInt(document.getElementById('prob1').value) || 0;
+            const prob2a = parseInt(document.getElementById('prob2a').value) || 0;
+            const prob2b = parseInt(document.getElementById('prob2b').value) || 0;
+            const prob3a = parseInt(document.getElementById('prob3a').value) || 0;
+            const prob3b = parseInt(document.getElementById('prob3b').value) || 0;
+            const prob3c = parseInt(document.getElementById('prob3c').value) || 0;
+            const prob3d = parseInt(document.getElementById('prob3d').value) || 0;
+            const prob3e = parseInt(document.getElementById('prob3e').value) || 0;
+            
+            let feedback = "<h4>Advanced Problem Solving Check:</h4>";
+            feedback += createFeedback(prob1 === 13, prob1, 13, "400 - 387 = 13 more needed");
+            feedback += createFeedback(prob2a === 158 && prob2b === 168, `${prob2a}, ${prob2b}`, "158, 168", "Pattern: +10 each time (128, 138, 148, 158, 168, 178)");
+            
+            const correctOrder = [256, 265, 562, 625, 652];
+            const userOrder = [prob3a, prob3b, prob3c, prob3d, prob3e];
+            const orderCorrect = JSON.stringify(userOrder) === JSON.stringify(correctOrder);
+            feedback += createFeedback(orderCorrect, userOrder.join(' < '), correctOrder.join(' < '), "Arranged from smallest to largest");
+            
+            document.getElementById('advancedResult').innerHTML = feedback;
+            document.getElementById('advancedResult').classList.add('show');
+        }
+
+        // Touch support for mobile devices
+        let touchStartX = 0;
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            const touchEndX = e.changedTouches[0].clientX;
+            const difference = touchStartX - touchEndX;
+            
+            if (Math.abs(difference) > 50) {
+                if (difference > 0) {
+                    nextSlide();
+                } else {
+                    previousSlide();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
